@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "thirdfy": {
+      "type": "http",
+      "url": "https://mcp.thirdfy.com/mcp"
+    }
+  }
+}

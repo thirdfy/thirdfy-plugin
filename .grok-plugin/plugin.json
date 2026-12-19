@@ -1,0 +1,21 @@
+{
+  "name": "thirdfy",
+  "version": "0.1.0",
+  "description": "Thirdfy for finance agents: one connection to trade, earn and predict across venues, with the venues and dollar limits you set checked on every order. Includes the Thirdfy MCP and skills for a first trade, Credits and proving a track record.",
+  "author": {
+    "name": "Thirdfy",
+    "url": "https://thirdfy.com"
+  },
+  "repository": "https://github.com/thirdfy/thirdfy-plugin",
+  "skills": "./skills/",
+  "mcpServers": "./agents/grok/mcp.json",
+  "keywords": [
+    "thirdfy",
+    "finance",
+    "agents",
+    "trading",
+    "prediction-markets",
+    "yield",
+    "mcp"
+  ]
+}
