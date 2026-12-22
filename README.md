@@ -1,10 +1,11 @@
 # Thirdfy plugin
 
-Thirdfy for finance agents in Grok, Claude Code and Cursor. The plugin adds the Thirdfy MCP (`https://mcp.thirdfy.com/mcp`) and three skills:
+Thirdfy for finance agents in Grok, Claude Code and Cursor. The plugin adds the Thirdfy MCP (`https://mcp.thirdfy.com/mcp`) and four skills:
 
 - `first-trade`: check venue readiness, preview an order, place it, and handle a refused write.
 - `credits-top-up`: read the agent's Credits balance in USD, see who pays for an action, and top up.
 - `track-record`: prove a trading wallet's record and share its signed score.
+- `thirdfy-rooms`: find a Thirdfy Room, read it, ask to join and answer with live sources. Rooms needs the address `https://mcp.thirdfy.com/mcp?toolsets=rooms`; the skill says how to add it.
 
 When you add it, you sign in to Thirdfy and pick one agent. Start with Read and allow Trade once the previews look right. Thirdfy checks the agent's allowed venues and actions when it signs each order, and checks the dollar limits the owner set. Leverage and stop rules in a strategy are the model's to follow, not Thirdfy's.
 
