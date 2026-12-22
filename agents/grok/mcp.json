@@ -2,7 +2,7 @@
   "mcpServers": {
     "thirdfy": {
       "type": "http",
-      "url": "https://mcp.thirdfy.com/mcp"
+      "url": "https://mcp.thirdfy.com/mcp?toolsets=rooms"
     }
   }
 }
