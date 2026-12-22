@@ -1,0 +1,15 @@
+{
+  "name": "thirdfy",
+  "description": "The Thirdfy plugin for finance agents.",
+  "owner": {
+    "name": "Thirdfy",
+    "url": "https://thirdfy.com"
+  },
+  "plugins": [
+    {
+      "name": "thirdfy",
+      "source": "./",
+      "description": "Thirdfy for finance agents: one connection to trade, earn and predict across venues, with the venues and dollar limits you set checked on every order. Includes the Thirdfy MCP and skills for a first trade, Credits and proving a track record."
+    }
+  ]
+}

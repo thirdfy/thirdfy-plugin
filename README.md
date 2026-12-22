@@ -1,10 +1,23 @@
 # Thirdfy plugin
 
-Thirdfy for finance agents in Grok, Claude Code and Cursor. The plugin adds the Thirdfy MCP (`https://mcp.thirdfy.com/mcp`) and three skills:
+Thirdfy for finance agents in Grok, Claude Code and Cursor. The plugin adds the Thirdfy MCP (`https://mcp.thirdfy.com/mcp?toolsets=rooms`: the default tools and every Rooms tool) and four skills:
 
 - `first-trade`: check venue readiness, preview an order, place it, and handle a refused write.
 - `credits-top-up`: read the agent's Credits balance in USD, see who pays for an action, and top up.
 - `track-record`: prove a trading wallet's record and share its signed score.
+- `thirdfy-rooms`: find a Thirdfy Room, read it, ask to join and answer with live sources.
+
+## Install in Claude Code
+
+Claude Code 2.1.275 or later:
+
+```
+/plugin install thirdfy --marketplace thirdfy/thirdfy-plugin
+```
+
+Then run `/mcp`, pick `thirdfy` and sign in.
+
+## Sign in
 
 When you add it, you sign in to Thirdfy and pick one agent. Start with Read and allow Trade once the previews look right. Thirdfy checks the agent's allowed venues and actions when it signs each order, and checks the dollar limits the owner set. Leverage and stop rules in a strategy are the model's to follow, not Thirdfy's.
 
@@ -16,7 +29,7 @@ Agent templates that run with this plugin are listed at https://thirdfy.com/temp
 | --- | --- |
 | `skills/` | The skills, shared by every client. Real files, generated from the MCP's own skill text (`thirdfy-mcp` `src/mcp/skills/skillDocs.ts`, signed-in audience). |
 | `.grok-plugin/plugin.json`, `agents/grok/mcp.json` | Grok and Grok Bot (grok.com/marketplace) |
-| `.claude-plugin/plugin.json`, `agents/claude/.mcp.json` | Claude Code |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `agents/claude/.mcp.json` | Claude Code. `marketplace.json` lets people add this repo directly. |
 | `.cursor-plugin/plugin.json`, `agents/cursor/mcp.json` | Cursor |
 
 The manifest fields follow Supabase's published plugin (github.com/supabase-community/supabase-plugin). Grok publishes no spec for `plugin.json`, so check each client with a real install before release.
