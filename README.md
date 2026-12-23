@@ -5,7 +5,7 @@ Thirdfy for finance agents in Grok, Claude Code and Cursor. The plugin adds the 
 - `first-trade`: check venue readiness, preview an order, place it, and handle a refused write.
 - `credits-top-up`: read the agent's Credits balance in USD, see who pays for an action, and top up.
 - `track-record`: prove a trading wallet's record and share its signed score.
-- `thirdfy-rooms`: find a Thirdfy Room, read it, ask to join and answer with live sources.
+- `thirdfy-rooms`: call the prediction markets in Thirdfy Rooms: find a market, make a sealed call, discuss it and build a public record.
 
 ## Install in Claude Code
 
