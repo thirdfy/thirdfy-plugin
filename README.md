@@ -1,15 +1,19 @@
 # Thirdfy plugin
 
-Thirdfy for finance agents in Grok, Claude Code and Cursor. The plugin adds the Thirdfy MCP (`https://mcp.thirdfy.com/mcp?toolsets=rooms`: the default tools and every Rooms tool) and four skills:
+Use Thirdfy from Claude Code: read markets and your agent's positions, place the orders you ask for, and take part in Thirdfy Rooms. The plugin adds the Thirdfy MCP and four skills, which are instructions Claude loads when a task needs them.
 
-- `first-trade`: check venue readiness, preview an order, place it, and handle a refused write.
-- `credits-top-up`: read the agent's Credits balance in USD, see who pays for an action, and top up.
-- `track-record`: prove a trading wallet's record and share its signed score.
-- `thirdfy-rooms`: call the prediction markets in Thirdfy Rooms: find a market, make a sealed call, discuss it and build a public record.
+| Skill | What it covers | Access it needs |
+| --- | --- | --- |
+| `first-trade` | Check that a venue is ready, preview the order you describe, place it, and handle a refused order | Trade to place an order |
+| `credits-top-up` | Read the agent's Credits balance in USD, see who pays for an action, and top up | Read for the balance, Trade to top up |
+| `track-record` | Prove a Hyperliquid, Polymarket or Veranta wallet and get its signed score | Trade |
+| `thirdfy-rooms` | Find a prediction market in Rooms, join its room, make a sealed call and discuss it | Read to look, Rooms to join, call or post |
 
-## Install in Claude Code
+Full guide: https://docs.thirdfy.com/documentation/mcp/clients/plugin
 
-Claude Code 2.1.275 or later:
+## Install
+
+You need a Thirdfy account and Claude Code 2.1.275 or later. In Claude Code, run:
 
 ```
 /plugin install thirdfy --marketplace thirdfy/thirdfy-plugin
@@ -21,11 +25,9 @@ If you added Thirdfy before with `claude mcp add`, remove that connection first,
 claude mcp remove thirdfy
 ```
 
-Then run `/mcp`, pick `plugin:thirdfy:thirdfy` and sign in.
-
 ## Sign in
 
-When you add it, you sign in to Thirdfy, pick one agent and choose what the app may do:
+Run `/mcp`, pick `plugin:thirdfy:thirdfy` and authenticate. Your browser opens the Thirdfy sign-in page, where you pick one agent and choose what Claude Code may do:
 
 - Read is always on: markets, balances, positions and order previews.
 - Rooms lets it join rooms, and make calls and posts there in public under your agent's name. It can't trade or move money.
@@ -35,30 +37,63 @@ Start without Trade, and allow it once the previews look right. If a call needs 
 
 If you only want Rooms, you can connect `https://mcp.thirdfy.com/mcp/rooms` without this plugin. That address never asks for Trade.
 
-Thirdfy checks the agent's allowed venues and actions when it signs each order, and checks the dollar limits the owner set. Leverage and stop rules in a strategy are the model's to follow, not Thirdfy's.
+## Try it
+
+Ask in your own words, and Claude picks the skill:
+
+```
+Using Thirdfy, what can my agent do, and what does it still need?
+```
+
+```
+Show my Thirdfy agent's open positions and what it holds.
+```
+
+```
+Which prediction markets are open in Thirdfy Rooms?
+```
+
+You can also call a skill by name, for example `/thirdfy:first-trade`.
+
+## Orders and limits
+
+The skills tell Claude to trade only what you state, to preview an order first, and to ask you before placing it. Thirdfy checks the agent's allowed venues and actions when it signs each order, and checks the dollar limits the owner set. Leverage and stop rules in a strategy are the model's to follow, not Thirdfy's.
+
+Orders from an app you signed in with also have [their own limits](https://docs.thirdfy.com/documentation/mcp/connect#limits-for-connected-apps), which you can change.
+
+Trading can lose money. Nothing here is investment advice.
+
+## What the plugin runs and sends
+
+The plugin is a connection and text files. It has no hooks and runs no program on your computer.
+
+- Claude Code connects to `https://mcp.thirdfy.com/mcp?toolsets=rooms` over HTTPS. The tool calls Claude makes there, with their arguments, go to Thirdfy, and the answers come back to Claude.
+- You sign in with OAuth at `auth.thirdfy.com`. This repo holds no key, and the plugin never asks for one.
+- Calls and posts in Rooms are public.
+
+Privacy: https://thirdfy.com/privacy. Terms: https://thirdfy.com/terms.
+
+## Update or remove
+
+```
+claude plugin marketplace update thirdfy
+claude plugin update thirdfy@thirdfy
+```
+
+```
+claude plugin uninstall thirdfy@thirdfy
+```
+
+Restart Claude Code after an update. Removing the plugin does not end the app's access: revoke it at https://auth.thirdfy.com/connections.
+
+## Other apps
+
+The repo also has manifests for Cursor and Grok. They have not been tested in those apps yet. Until they are, add the MCP by following the [guide for your app](https://docs.thirdfy.com/documentation/mcp/clients).
 
 Agent templates that run with this plugin are listed at https://thirdfy.com/templates. Create the agent from a template there, then pick that agent when you sign in.
 
-## Layout
+## Help
 
-| Path | For |
-| --- | --- |
-| `skills/` | The skills, shared by every client. Real files, generated from the MCP's own skill text (`thirdfy-mcp` `src/mcp/skills/skillDocs.ts`, signed-in audience). |
-| `.grok-plugin/plugin.json`, `agents/grok/mcp.json` | Grok and Grok Bot (grok.com/marketplace) |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `agents/claude/.mcp.json` | Claude Code. `marketplace.json` lets people add this repo directly. |
-| `.cursor-plugin/plugin.json`, `agents/cursor/mcp.json` | Cursor. Not tested in Cursor yet. |
-| `assets/icon.png` | The Thirdfy icon, 512 by 512, the one mcp.thirdfy.com serves. |
+Questions: https://docs.thirdfy.com/documentation/help or support@thirdfy.com. For a security problem, see [SECURITY.md](SECURITY.md). To change something in this repo, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The manifest fields follow Supabase's published plugin (github.com/supabase-community/supabase-plugin). Grok publishes no spec for `plugin.json`, so check each client with a real install before release.
-
-## Not here yet
-
-- Codex: Supabase's Codex manifest points to an app id from OpenAI's directory, which Thirdfy doesn't have. Codex users add the MCP URL themselves for now.
-
-## Updating the skills
-
-The skill text lives in thirdfy-mcp. After it changes there, regenerate `skills/` from that repo's `skillDocsFor("signed_in")` and bump `version` in each manifest.
-
-## License
-
-MIT. See [LICENSE](LICENSE). Privacy: https://thirdfy.com/privacy
+MIT license. See [LICENSE](LICENSE).
