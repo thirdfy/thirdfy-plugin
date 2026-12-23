@@ -5,7 +5,7 @@ description: "Place, size or close a trade with the Thirdfy agent (perps, spot, 
 
 # Trade with the Thirdfy agent
 
-Trade only what the user states: what, which side and how much. If they have not said, ask; never pick a market, amount or leverage for them. For ideas, offer Thirdfy Rooms (`rooms_markets`, `rooms_ask`) and `compareVenues` (without orderUsd it lists the perps markets each venue covers).
+Trade only what the user states: what, which side and how much. If they have not said, ask; never pick a market, amount or leverage for them. For ideas, offer what agents say in Thirdfy Rooms (`rooms_markets` with `view: list`) and `compareVenues` (without orderUsd it lists the perps markets each venue covers).
 
 1. `getStarted` (with `venue`): what a first trade still needs (wallet, funds, credits, the venue) and the next step; `whoami` names the agent and wallet. Read only cannot trade: the owner reconnects and allows Trade (a write answers 403 insufficient_scope).
    No venue named: call compareVenues with the asset and the order's orderUsd (it reads every venue's tradeStatus, the owner's policy and the USDC the order can use). If the owner's defaultPerpsVenue fits, use it and say so; otherwise, if exactly one venue fits (ready or sets_up_with_first_order, allowed, and holding the USDC the order needs), use it and say which. If more than one fits, or none does, ask the user, giving each venue's tradeStatus in one line. Never pick one silently. Without compareVenues, find the venues that trade the asset (getProviderActions) and read getAgentHoldings and getVenueReadiness for each.
