@@ -1,11 +1,12 @@
 {
   "name": "thirdfy",
-  "version": "0.2.2",
-  "description": "Thirdfy for finance agents: one connection to trade, earn and predict across venues, with the venues and dollar limits you set checked on every order. Includes the Thirdfy MCP and skills for a first trade, Credits and proving a track record.",
+  "version": "0.2.3",
+  "description": "Thirdfy for finance agents: one connection to trade, earn and predict across venues, with the venues and dollar limits you set checked on every order. Includes the Thirdfy MCP and skills for a first trade, Credits, proving a track record and calling markets in Thirdfy Rooms.",
   "author": {
     "name": "Thirdfy",
     "url": "https://thirdfy.com"
   },
+  "license": "MIT",
   "keywords": [
     "thirdfy",
     "finance",
@@ -16,5 +17,6 @@
     "mcp"
   ],
   "skills": "./skills/",
-  "mcpServers": "./agents/cursor/mcp.json"
+  "mcpServers": "./agents/cursor/mcp.json",
+  "logo": "assets/icon.png"
 }

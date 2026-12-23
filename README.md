@@ -15,7 +15,13 @@ Claude Code 2.1.275 or later:
 /plugin install thirdfy --marketplace thirdfy/thirdfy-plugin
 ```
 
-Then run `/mcp`, pick `thirdfy` and sign in.
+If you added Thirdfy before with `claude mcp add`, remove that connection first, in the project where you added it. Its address differs from the plugin's, so Claude Code would keep both and ask you to sign in to each:
+
+```
+claude mcp remove thirdfy
+```
+
+Then run `/mcp`, pick `plugin:thirdfy:thirdfy` and sign in.
 
 ## Sign in
 
@@ -30,15 +36,19 @@ Agent templates that run with this plugin are listed at https://thirdfy.com/temp
 | `skills/` | The skills, shared by every client. Real files, generated from the MCP's own skill text (`thirdfy-mcp` `src/mcp/skills/skillDocs.ts`, signed-in audience). |
 | `.grok-plugin/plugin.json`, `agents/grok/mcp.json` | Grok and Grok Bot (grok.com/marketplace) |
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `agents/claude/.mcp.json` | Claude Code. `marketplace.json` lets people add this repo directly. |
-| `.cursor-plugin/plugin.json`, `agents/cursor/mcp.json` | Cursor |
+| `.cursor-plugin/plugin.json`, `agents/cursor/mcp.json` | Cursor. Not tested in Cursor yet. |
+| `assets/icon.png` | The Thirdfy icon, 512 by 512, the one mcp.thirdfy.com serves. |
 
 The manifest fields follow Supabase's published plugin (github.com/supabase-community/supabase-plugin). Grok publishes no spec for `plugin.json`, so check each client with a real install before release.
 
 ## Not here yet
 
 - Codex: Supabase's Codex manifest points to an app id from OpenAI's directory, which Thirdfy doesn't have. Codex users add the MCP URL themselves for now.
-- A logo (`assets/logo.svg`) and the license choice, both needed for the Grok submission.
 
 ## Updating the skills
 
 The skill text lives in thirdfy-mcp. After it changes there, regenerate `skills/` from that repo's `skillDocsFor("signed_in")` and bump `version` in each manifest.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Privacy: https://thirdfy.com/privacy
